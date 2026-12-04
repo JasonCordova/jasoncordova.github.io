@@ -32,7 +32,7 @@ const ExperiencePanel = () => {
 
             </div>
 
-            <div className="exp-holder mw">
+            <div className="exp-holder mw" data-reveal-group data-reveal-key={tab}>
 
                 <div className={`fade-in exp-cell${tab === "work" ? "" : " hidden"}`}>
 
@@ -102,7 +102,7 @@ const ExperiencePanel = () => {
                 </div>
 
 
-                <div className={`exp-cell${tab === "certifications" ? "" : " hidden"}`}>
+                <div className={`fade-in exp-cell${tab === "certifications" ? "" : " hidden"}`}>
 
                     <Image src={AWSLogo} className="exp-img" alt="Amazon Web Services Logo"></Image>
 
@@ -118,7 +118,7 @@ const ExperiencePanel = () => {
 
                 </div>
 
-                <div className={`exp-cell${tab === "certifications" ? "" : " hidden"}`}>
+                <div className={`fade-in exp-cell${tab === "certifications" ? "" : " hidden"}`}>
 
                     <Image src={AWSLogo} className="exp-img" alt="Amazon Web Services Logo"></Image>
 
@@ -134,7 +134,7 @@ const ExperiencePanel = () => {
 
                 </div>
 
-                <div className={`exp-cell${tab === "education" ? "" : " hidden"}`}>
+                <div className={`fade-in exp-cell${tab === "education" ? "" : " hidden"}`}>
 
                     <Image src={NJITLogo} className="exp-img" alt="New Jersey Institute of Technology Logo"></Image>
 
