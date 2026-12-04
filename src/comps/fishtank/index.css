@@ -64,6 +64,17 @@
   }
 }
 
+@keyframes bubbleRise {
+  to {
+    transform: translate(-50%, calc(-50% - var(--bubble-rise)));
+  }
+}
+
+@keyframes bubbleAppear {
+  from { scale: 0; }
+  to { scale: 1; }
+}
+
 @keyframes bubbleSway {
   0%, 100% {
     transform: translateX(0);
@@ -84,13 +95,27 @@
   aspect-ratio: 1/1;
   position: absolute;
   z-index: 1;
-  animation: bubble .5s ease-in;
+  pointer-events: none;
   transform: translate(-50%, -50%);
-  transition: transform 0.15s ease-in-out;
+  animation: bubbleRise var(--bubble-duration) linear forwards;
+}
+
+.bubble-visual {
+  height: 100%;
+  pointer-events: auto;
+  animation: bubbleAppear .5s ease-in;
+  transition: transform .15s ease-in-out;
+}
+
+.bubble-holder.popped .bubble-visual {
+  pointer-events: none;
+  transform: scale(0);
 }
 
 .bubble {
+  display: block;
   width: 100%;
+  height: auto;
   animation: bubbleSway 2s infinite ease-in-out;
 }
 
