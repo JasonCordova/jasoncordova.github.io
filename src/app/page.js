@@ -32,14 +32,21 @@ export default function Home() {
 
   const [lastConfettiTime, setLastConfettiTime] = useState(0);
 
-  const [time] = useState(() => {
-    const now = new Date();
-    return now.toLocaleTimeString([], {
+  const [time, setTime] = useState('');
+  const [introReady, setIntroReady] = useState(false);
+
+  useEffect(() => {
+    setTime(new Date().toLocaleTimeString([], {
       hour: 'numeric',
       minute: '2-digit',
       hour12: true
-    });
-  });
+    }));
+  }, []);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setIntroReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const triggerConfetti = () => {
 
@@ -88,7 +95,9 @@ export default function Home() {
       BubblePopAudio.current.currentTime = 0; // rewind
       BubblePopAudio.current.volume = (bubblePopVolumeStart + Math.random() * (bubblePopVolumeEnd - bubblePopVolumeStart));
       BubblePopAudio.current.playbackRate = (bubblePopPitchStart + Math.random() * (bubblePopPitchEnd - bubblePopPitchStart));
-      BubblePopAudio.current.play();
+      BubblePopAudio.current.play().catch(() => {
+        // Rapid clicks or blocked playback must not interrupt the reaction.
+      });
     };
 
     const handleBubbleSwish = () => {
@@ -119,9 +128,12 @@ export default function Home() {
     }
 
     const handleScroll = () => {
+      const projectPanel = ProjectPanelRef.current;
+      const fishTank = fishTankRef.current;
+      if (!projectPanel || !fishTank) return;
 
-      const rect = ProjectPanelRef.current.getBoundingClientRect();
-      const fishTankRect = fishTankRef.current.getBoundingClientRect();
+      const rect = projectPanel.getBoundingClientRect();
+      const fishTankRect = fishTank.getBoundingClientRect();
 
       const absoluteBottom = rect.bottom + window.scrollY;
       const scrollPosition = window.scrollY + window.innerHeight;
@@ -163,20 +175,20 @@ export default function Home() {
 
         </div>
 
-        <div className="landing-content">
+        <div className="landing-content" data-intro-ready={introReady ? '' : undefined}>
 
           <div className="landing-title-box">
             
             <div className="landing-socials">
 
-              <a className="github fade-in" href="https://github.com/JasonCordova" target="_blank" rel="noreferrer">{githubSVG}</a>
-              <a className="linkedin fade-in" href="https://www.linkedin.com/in/jason-cordova/" target="_blank" rel="noreferrer">{linkedinSVG}</a>
+              <a className="github intro-reveal" href="https://github.com/JasonCordova" target="_blank" rel="noreferrer" aria-label="GitHub">{githubSVG}</a>
+              <a className="linkedin intro-reveal" href="https://www.linkedin.com/in/jason-cordova/" target="_blank" rel="noreferrer" aria-label="LinkedIn">{linkedinSVG}</a>
 
             </div>
               
           </div>
 
-          <div className="short-desc fade-in">Software engineer focused in fullstack development and cloud systems. <span className="njit" onClick={() => {triggerConfetti();}}>Recent @NJIT graduate.</span></div>
+          <div className="short-desc intro-reveal">Software engineer focused in fullstack development and cloud systems. <span className="njit" onClick={() => {triggerConfetti();}}>Recent @NJIT graduate.</span></div>
 
         </div>
 

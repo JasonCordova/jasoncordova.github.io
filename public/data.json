@@ -17,7 +17,7 @@
     "github": "https://github.com/JasonCordova/peachmix",
     "url": "https://peachmix.netlify.app/",
     "video": "/peachmix.mp4",
-    "video_poster": "",
+    "video_poster": "/peachmix_poster.webp",
     "tech": ["React.js", "JavaScript", "Web Audio API"]
   },
 
@@ -26,7 +26,7 @@
     "subtitle": "eCommerce Web App",
     "description": "CRUD E-Commerce app built with React, Google Firebase, and Firestore. Mimics the aesthetic of a luxury e-commerce website.",
     "github": "https://github.com/JasonCordova/Marelli",
-    "url": "https://jcmarelli.netlify.app/",
+    "url": "",
     "video": "/marelli.mp4",
     "video_poster": "/marelli_poster.webp",
     "tech": ["React.js", "Google Firebase"]

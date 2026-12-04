@@ -18,7 +18,7 @@ export default function ProjectsPage() {
 
       <div className="body-panel header-gap">
 
-        <div className="content mw">
+        <div className="content mw" data-reveal-group="on-load">
 
         <div className="panel-header">
           <div className="fc">
@@ -31,7 +31,7 @@ export default function ProjectsPage() {
 
           {projects.map(project => (
 
-            <Project key={project.name} title={project.name} desc={project.subtitle} image={project.image ? project.image : ""} video={project.video ? project.video : ""} poster={project.video_poster ? project.video_poster: ""} github={project.github} url={project.url}/>
+            <Project key={project.key} projectId={project.key} title={project.name} desc={project.subtitle} image={project.image ? project.image : ""} video={project.video ? project.video : ""} poster={project.video_poster ? project.video_poster: ""} github={project.github} url={project.url}/>
 
           ))}
 

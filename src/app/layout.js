@@ -22,13 +22,10 @@ export default function RootLayout({ children }) {
 
       <body>
 
-        <LenisScroller>
-        
-          <GsapController></GsapController>
-          <Header></Header>
-          {children}
-
-        </LenisScroller>
+        <LenisScroller />
+        <GsapController />
+        <Header />
+        {children}
 
       </body>
       
