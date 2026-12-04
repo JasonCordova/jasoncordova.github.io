@@ -32,14 +32,15 @@ export default function Home() {
 
   const [lastConfettiTime, setLastConfettiTime] = useState(0);
 
-  const [time] = useState(() => {
-    const now = new Date();
-    return now.toLocaleTimeString([], {
+  const [time, setTime] = useState('');
+
+  useEffect(() => {
+    setTime(new Date().toLocaleTimeString([], {
       hour: 'numeric',
       minute: '2-digit',
       hour12: true
-    });
-  });
+    }));
+  }, []);
 
   const triggerConfetti = () => {
 
@@ -88,7 +89,9 @@ export default function Home() {
       BubblePopAudio.current.currentTime = 0; // rewind
       BubblePopAudio.current.volume = (bubblePopVolumeStart + Math.random() * (bubblePopVolumeEnd - bubblePopVolumeStart));
       BubblePopAudio.current.playbackRate = (bubblePopPitchStart + Math.random() * (bubblePopPitchEnd - bubblePopPitchStart));
-      BubblePopAudio.current.play();
+      BubblePopAudio.current.play().catch(() => {
+        // Rapid clicks or blocked playback must not interrupt the reaction.
+      });
     };
 
     const handleBubbleSwish = () => {

@@ -12,7 +12,7 @@
 @keyframes messagePopUp {
 
     0% {opacity: 0; transform: translate(0%, 50%); pointer-events: none;}
-    100% {opacity: 1; transform: translate(0% 0%); pointer-events: all;}
+    100% {opacity: 1; transform: translate(0%, 0%); pointer-events: all;}
 
 }
 
@@ -51,11 +51,32 @@
 }
 
 .reaction-emoji {
-    display: flex;
-    width: 50% !important;
-    height: auto !important;
+    display: grid;
+    align-items: center;
+    width: 50%;
     transform: scale(0);
     animation: scaleAnimationBounce 0.4s ease-out 2.5s forwards;
+}
+
+.reaction-image {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    visibility: hidden;
+}
+
+.reaction-image.active {
+    visibility: visible;
+}
+
+.message.has-reacted .message-reaction {
+    animation: none;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.message.has-reacted .reaction-emoji {
+    animation: none;
+    transform: scale(1);
 }
 
 .react-bubble1 {
