@@ -1,6 +1,13 @@
 import './index.css';
 import { useState } from 'react';
 import Image from 'next/image';
+import EarthCamLogo from '../../../public/earthcam.webp';
+import BroadridgeLogo from '../../../public/broadridge.webp';
+import HarmonLogo from '../../../public/harmon.webp';
+import AWSLogo from '../../../public/aws.webp';
+import SolutionsArchitectBadge from '../../../public/aws_solutions_architect.webp';
+import CloudPractitionerBadge from '../../../public/aws_certified_practitioner.webp';
+import NJITLogo from '../../../public/njit.webp';
 
 const ExperiencePanel = () => {
 
@@ -29,7 +36,7 @@ const ExperiencePanel = () => {
 
                 <div className={`fade-in exp-cell${tab === "work" ? "" : " hidden"}`}>
 
-                    <Image width={1} height={1} src="/earthcam.webp" className="exp-img" alt="EarthCam Logo"></Image>
+                    <Image src={EarthCamLogo} className="exp-img" alt="EarthCam Logo"></Image>
     
                      <div className="exp-info">
 
@@ -51,7 +58,7 @@ const ExperiencePanel = () => {
 
                 <div className={`fade-in exp-cell${tab === "work" ? "" : " hidden"}`}>
 
-                    <Image width={1} height={1} src="/broadridge.webp" className="exp-img" alt="Broadridge Logo"></Image>
+                    <Image src={BroadridgeLogo} className="exp-img" alt="Broadridge Logo"></Image>
     
                      <div className="exp-info">
 
@@ -74,7 +81,7 @@ const ExperiencePanel = () => {
 
                 <div className={`fade-in exp-cell${tab === "work" ? "" : " hidden"}`}>
 
-                    <Image width={1} height={1} src="/harmon.webp" className="exp-img" alt="Harmon Logo"></Image>
+                    <Image src={HarmonLogo} className="exp-img" alt="Harmon Logo"></Image>
 
                     <div className="exp-info">
 
@@ -97,7 +104,7 @@ const ExperiencePanel = () => {
 
                 <div className={`exp-cell${tab === "certifications" ? "" : " hidden"}`}>
 
-                    <Image width={1} height={1} src="/aws.webp" className="exp-img" alt="Amazon Web Services Logo"></Image>
+                    <Image src={AWSLogo} className="exp-img" alt="Amazon Web Services Logo"></Image>
 
                     <div className="exp-info">
 
@@ -105,7 +112,7 @@ const ExperiencePanel = () => {
                         <div className="exp-title">Certified Solutions Architect Associate</div>
                         <div className="exp-date">October 2026</div>
 
-                        <Image src="/aws_solutions_architect.webp" className="badge-img" alt="AWS Solutions Architect Logo"></Image>
+                        <Image src={SolutionsArchitectBadge} className="badge-img" alt="AWS Solutions Architect Logo"></Image>
 
                     </div>
 
@@ -113,7 +120,7 @@ const ExperiencePanel = () => {
 
                 <div className={`exp-cell${tab === "certifications" ? "" : " hidden"}`}>
 
-                    <Image width={1} height={1} src="/aws.webp" className="exp-img" alt="Amazon Web Services Logo"></Image>
+                    <Image src={AWSLogo} className="exp-img" alt="Amazon Web Services Logo"></Image>
 
                     <div className="exp-info">
 
@@ -121,7 +128,7 @@ const ExperiencePanel = () => {
                         <div className="exp-title">Certified Cloud Practitioner</div>
                         <div className="exp-date">July 2026</div>
 
-                        <Image src="/aws_certified_practitioner.webp" className="badge-img" alt="AWS Cloud Practitioner Logo"></Image>
+                        <Image src={CloudPractitionerBadge} className="badge-img" alt="AWS Cloud Practitioner Logo"></Image>
 
                     </div>
 
@@ -129,7 +136,7 @@ const ExperiencePanel = () => {
 
                 <div className={`exp-cell${tab === "education" ? "" : " hidden"}`}>
 
-                    <Image width={1} height={1} src="/njit.webp" className="exp-img" alt="New Jersey Institute of Technology Logo"></Image>
+                    <Image src={NJITLogo} className="exp-img" alt="New Jersey Institute of Technology Logo"></Image>
 
                     <div className="exp-info">
 
