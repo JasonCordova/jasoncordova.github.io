@@ -22,8 +22,8 @@ const ProjectPanel = ({ProjectPanelRef}) => {
 
                 <div className="panel-header-left">
 
-                    <div className="panel-title large fade-in">Showcase</div>
-                    <div className="panel-desc fade-in">View my collection of projects - from creative tools that incorporate music, to fullstack CRUD applications and interactive data visualizations.</div>
+                    <h2 className="panel-title fade-in">Showcase</h2>
+                    <p className="panel-desc fade-in">View my collection of projects - from creative tools that incorporate music, to fullstack CRUD applications and interactive data visualizations.</p>
                 
                 </div>
 
