@@ -34,8 +34,8 @@ export default async function ProjectPage({ params }) {
 
           <div className="fr center-sb wg1 project-detail-heading">
             <div>
-              <h1 className="project-detail-title fade-in">{project.name}</h1>
-              <p className="project-detail-subtitle fade-in">{project.subtitle}</p>
+              <h1 className="panel-title fade-in">{project.name}</h1>
+              <p className="panel-desc fade-in">{project.subtitle}</p>
             </div>
 
             {(project.github || project.url) && (
