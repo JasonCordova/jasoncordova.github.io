@@ -1,292 +1,323 @@
-@keyframes sway {
-  0%, 100% {
-    transform: 
-      rotateY(180deg)
-      rotateZ(-13deg) 
-      skewX(0.3deg)
-      scaleY(1);
-  }
-  33% {
-    transform: 
-      rotateY(180deg)
-      rotateZ(-15deg) 
-      skewX(-0.2deg)
-      scaleY(0.995);
-  }
-  66% {
-    transform: 
-      rotateY(180deg)
-      rotateZ(-11deg) 
-      skewX(0.4deg)
-      scaleY(1);
-  }
-}
-
-@keyframes sway2 {
-  0%, 100% {
-    transform: 
-      rotateZ(-13deg) 
-      skewX(-0.2deg)
-      scaleY(0.995);
-  }
-  33% {
-    transform: 
-      rotateZ(-9deg) 
-      skewX(0.4deg)
-      scaleY(1);
-  }
-  66% {
-    transform: 
-      rotateZ(-11deg) 
-      skewX(0.3deg)
-      scaleY(1);
-  }
-}
-
-@keyframes sway3 {
-  0%, 100% {
-    transform: 
-      rotateZ(-6deg) 
-      skewX(0.4deg)
-      scaleY(1);
-  }
-  33% {
-    transform: 
-      rotateZ(-8deg) 
-      skewX(0.3deg)
-      scaleY(1);
-  }
-  66% {
-    transform: 
-      rotateZ(-10deg) 
-      skewX(-0.2deg)
-      scaleY(0.995);
-  }
-}
-
-@keyframes bubbleRise {
-  to {
-    transform: translate(-50%, calc(-50% - var(--bubble-rise)));
-  }
-}
-
-@keyframes bubbleAppear {
-  from { scale: 0; }
-  to { scale: 1; }
-}
-
-@keyframes bubbleSway {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-2px);
-  }
-  50% {
-    transform: translateX(2px);
-  }
-  75% {
-    transform: translateX(-1px);
-  }
-}
-
-
-.bubble-holder {
-  aspect-ratio: 1/1;
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  animation: bubbleRise var(--bubble-duration) linear forwards;
-}
-
-.bubble-visual {
-  height: 100%;
-  pointer-events: auto;
-  animation: bubbleAppear .5s ease-in;
-  transition: transform .15s ease-in-out;
-}
-
-.bubble-holder.popped .bubble-visual {
-  pointer-events: none;
-  transform: scale(0);
-}
-
-.bubble {
-  display: block;
-  width: 100%;
-  height: auto;
-  animation: bubbleSway 2s infinite ease-in-out;
-}
-
-.fishtank {
-    background-color: #13a7ff;
-    position: sticky;
-    bottom: 0px;
-    overflow: hidden;
-    min-height: max(50dvh, 400px);
-    max-height: 80dvh;
-    user-select: none;
-    touch-action: none;
-    -ms-touch-action: none;
+.fishing-section {
+    position: relative;
     width: 100%;
-    aspect-ratio: 16/9;
-    cursor: none;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    background: #13a7ff;
+    color: var(--text-color);
+    z-index: 1;
 }
 
-.statue {
+.fishing-heading {
+    position: absolute;
+    top: calc(25% + 1.25em);
+    inset-inline: var(--body-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.fishing-scoreboard {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    padding: 0.25em 0.9em 0.25em 0.6em;
+    border: 1px solid #ffffffdd;
+    border-radius: 999px;
+    background: #fffffff0;
+    color: #23546a;
+    box-shadow: 0 4px 14px #07598514;
+}
+
+.fishing-scoreboard > img { width: 32px; height: 32px; transform: rotate(-10deg); }
+.fishing-score { display: flex; align-items: center;}
+.fishing-score strong {
+    font-size: 1.6em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.06em;
+    line-height: 1;
+}
+
+.fishing-score-gain {
+    position: absolute;
+    right: 0.9em;
+    bottom: calc(100% + 0.2em);
+    color: #23546a;
+    font-size: 0.875em;
+    font-weight: 600;
+    line-height: 1;
+    text-shadow: 0 1px 2px #ffffff80;
+    animation: fishing-score-gain-rise 900ms ease-out forwards;
+}
+.fishing-health-loss { color: #a12d59; }
+.fishing-health > img { transform: none; }
+@keyframes fishing-score-gain-rise {
+    0% { opacity: 1; transform: translateY(0); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-28px); }
+}
+@keyframes fishing-score-gain-fade {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.fishing-pond {
+    --fish-size: 100px;
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+    touch-action: pan-y;
+    contain: layout paint;
+}
+
+.fishing-pond:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.fishing-pond { cursor: default; }
+.fishing-pond img { pointer-events: none; }
+.fishing-pond::before { content: ''; position: absolute; inset: 0 0 75%; background: #fff; z-index: -2; }
+.fishing-water {
+    position: absolute;
+    inset: 25% 0 0;
+    background: linear-gradient(180deg, #8ed5f7 0%, #40baff 45%, #13a7ff 100%);
+    z-index: -2;
+}
+.fishing-water::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background: #d0e5f1;
+    border-top: 2px solid hsl(0, 0%, 60%);
+    border-bottom: 2px solid hsl(0, 0%, 50%);
+    box-shadow: 0px 4px 12px -4px rgba(0, 0, 0, 0.3);
+}
+
+.fishing-line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 1px;
+    background: #000;
+    transform-origin: top center;
+    will-change: transform;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.fishing-hook, .fishing-bait {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate3d(-200vw, 0, 0);
+    will-change: transform;
+    pointer-events: none;
+}
+.fishing-bait { width: var(--bait-size); height: var(--bait-size); z-index: 5; }
+.fishing-hook { width: var(--hook-size); height: var(--hook-size); z-index: 3; }
+.fishing-hook img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fishing-fish {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--fish-size) * var(--fish-scale));
+    height: calc(var(--fish-size) * var(--fish-scale));
+    transform: translate3d(-200vw, 0, 0);
+    will-change: transform;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Keep the original swimming and flapping. Separate layers keep
+   swimming and flapping from overwriting each other's transform. */
+.fishing-fish .fish-rotator { transition: none; }
+.fishing-fish-body { width: 100%; animation: flapping 1.25s infinite ease-in-out; animation-delay: var(--swim-delay); }
+.fishing-fish-swim { position: relative; width: 100%; height: 100%; animation: swimming 1s infinite ease-in-out; animation-delay: var(--swim-delay); }
+.fishing-fish-body img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fishing-fish-hat { position: absolute; inset: 0; }
+.fishing-fish[data-caught="true"] { z-index: 5; }
+.fishing-fish[data-caught="true"] .fish-rotator { transition: transform 180ms ease-out; }
+.fishing-fish[data-caught="true"] .fishing-fish-body { animation: fishing-struggle 450ms ease-in-out infinite; }
+@keyframes fishing-struggle {
+    0%, 100% { transform: translateY(-1px) rotate(-5deg); }
+    50% { transform: translateY(1px) rotate(5deg); }
+}
+.fishing-fish[data-visible="false"] { visibility: hidden; }
+.fishing-pond .fishing-fish[data-visible="false"] :is(.fishing-fish-body, .fishing-fish-swim, .fishing-jellyfish-sprite) { animation-play-state: paused; }
+.fishing-jellyfish-sprite { display: none; width: 100%; height: 100%; object-fit: contain; transform: rotate(var(--jellyfish-angle)); }
+.fishing-fish[data-jellyfish="true"] > .fish-rotator { display: none; }
+.fishing-fish[data-jellyfish="true"] > .fishing-jellyfish-sprite {
+    display: block;
+    animation: fishing-jellyfish-sway 1.8s ease-in-out infinite;
+    animation-delay: var(--swim-delay);
+}
+@keyframes fishing-jellyfish-sway {
+    0%, 100% { transform: rotate(calc(var(--jellyfish-angle) - 6deg)); }
+    50% { transform: rotate(calc(var(--jellyfish-angle) + 6deg)); }
+}
+.fishing-fish[data-jellyfish="true"] :is(.fishing-fish-body, .fishing-fish-swim) { animation-play-state: paused; }
+
+/* Keep the scenery in the original tank's 16:9, 50–80vh layout. Stretching it
+   across the new full-screen scene made the coral and statue oversized. */
+.fishing-scenery {
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(max(50svh, 400px), 56.25vw, 80svh);
+    pointer-events: none;
+}
+
+.fishing-statue {
     position: absolute;
     bottom: 5%;
     height: 58%;
+    width: auto;
+    object-fit: contain;
     transform: rotate(27deg);
     right: -8%;
     opacity: 0.6;
     mask-image: linear-gradient(180deg, white 95%, transparent 100%);
-}
-
-.gradient {
-    position: absolute;
-    bottom: 0px;
-    width: 100%;
-    height: 50%;
-    left: 0%;
-    background: linear-gradient(180deg, #00000000, #13a7ff);
-    z-index: 1;
-}
-
-.cursor {
-  position: absolute;
-  height: 10% !important;
-  width: auto !important;
-  aspect-ratio: 1/1;
-  transform: translate(-50%, -50%);
-  user-select: none;
-  pointer-events: none;
-  transition: transform .25s ease-out, filter .25s ease-out, opacity .25s ease-out;
-  z-index: 3;
-}
-
-.cursor.disabled {
-  filter: blur(10px);
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0);
-}
-
-.empty-cursor {
-  background: radial-gradient(circle, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
-  border-radius: 100%;
-  z-index: 0;
-  height: 75% !important;
-  width: 75% !important;
-}
-
-.ham {
-  height: 100% !important;
-  width: 100% !important;
-}
-
-.empty-cursor, .ham {
-  transition: transform 0.25s ease-out, filter 0.25s ease-out, opacity 0.25s ease-out;
-  pointer-events: none;
-  user-select: none;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  aspect-ratio: 1/1;
-  pointer-events: none;
-  user-select: none;
-}
-
-.empty-cursor.disabled, .ham.disabled {
-  filter: blur(10px);
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0);
-}
-
-.coral-1 {
-    position: absolute;
-    height: 42%;
-    bottom: -4%;
-    left: -2%;
-    z-index: 2;
-    opacity: 0.9;
-    transform: rotateY(180deg) rotateZ(-10deg);
-    animation: sway 6s infinite linear;
-    transform-origin: bottom center;
-}
-
-.coral-3 {
-    position: absolute;
-    height: 30%;
-    bottom: 0%;
-    left: 30%;
-    transform: rotateZ(-5deg);
     z-index: 0;
-    opacity: 1;
-    animation: sway3 6s infinite linear;
-    transform-origin: bottom center;
+    transition: filter 0.5s ease-out, opacity 0.5s ease-out;
 }
 
-.coral-2 {
+.fishing-depth { position: absolute; inset: 50% 0 0; background: linear-gradient(180deg, #13a7ff00, #13a7ff); z-index: 1; pointer-events: none; }
+.fishing-coral { position: absolute; width: auto; object-fit: contain; transform-origin: bottom center; pointer-events: none; transition: filter 0.5s ease-out, opacity 0.5s ease-out; }
+.fishing-coral-left { height: 42%; bottom: -4%; left: -2%; z-index: 2; opacity: 0.9; transform: rotateY(180deg) rotateZ(-10deg); animation: fishing-sway 6s infinite linear; }
+.fishing-coral-middle { height: 30%; bottom: 0; left: 30%; z-index: 0; transform: rotateZ(-5deg); animation: fishing-sway-three 6s infinite linear; }
+.fishing-coral-right { height: 33%; bottom: -3%; left: 56%; z-index: 1; opacity: 0.6; transform: rotateZ(-8deg); animation: fishing-sway-two 6s infinite linear; }
+@keyframes fishing-sway {
+    0%, 100% { transform: rotateY(180deg) rotateZ(-13deg) skewX(0.3deg) scaleY(1); }
+    33% { transform: rotateY(180deg) rotateZ(-15deg) skewX(-0.2deg) scaleY(0.995); }
+    66% { transform: rotateY(180deg) rotateZ(-11deg) skewX(0.4deg) scaleY(1); }
+}
+@keyframes fishing-sway-two {
+    0%, 100% { transform: rotateZ(-13deg) skewX(-0.2deg) scaleY(0.995); }
+    33% { transform: rotateZ(-9deg) skewX(0.4deg) scaleY(1); }
+    66% { transform: rotateZ(-11deg) skewX(0.3deg) scaleY(1); }
+}
+@keyframes fishing-sway-three {
+    0%, 100% { transform: rotateZ(-6deg) skewX(0.4deg) scaleY(1); }
+    33% { transform: rotateZ(-8deg) skewX(0.3deg) scaleY(1); }
+    66% { transform: rotateZ(-10deg) skewX(-0.2deg) scaleY(0.995); }
+}
+
+.fishing-pond[data-active="false"] :is(.fish-body-wrapper, .fishing-fish-swim, .fishing-coral, .fishing-jellyfish-sprite) { animation-play-state: paused; }
+.fishing-cast-zone { position: absolute; inset: 0 auto 0 50%; width: 112px; transform: translateX(-50%); touch-action: none; pointer-events: none; z-index: 5; }
+.fishing-game-over {
+    --overlay-duration: 240ms;
+    --card-duration: 280ms;
+    --card-delay: 40ms;
+    --exit-card-duration: 180ms;
     position: absolute;
-    height: 33%;
-    bottom: -3%;
-    left: 56%;
-    transform: rotateZ(-8deg);
-    z-index: 1;
-    opacity: 0.6;
-    animation: sway2 6s infinite linear;
-    transform-origin: bottom center;
+    inset: 25% 0 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 1.5em;
+    background: #00000066;
+    animation: fishing-game-over-in var(--overlay-duration) ease-out both;
+}
+.fishing-game-over-card {
+    box-sizing: border-box;
+    width: min(100%, 320px);
+    padding: 2em;
+    border: 1px solid #e8ecef;
+    border-radius: 24px;
+    background: #fff;
+    color: var(--text-color);
+    text-align: center;
+    box-shadow: 0 16px 48px #0b263326;
+    letter-spacing: normal;
+    animation: fishing-game-over-card-in var(--card-duration) ease-out var(--card-delay) both;
+}
+.fishing-game-over[data-closing="true"] { animation: fishing-game-over-out var(--overlay-duration) ease-in forwards; }
+.fishing-game-over[data-closing="true"] .fishing-game-over-card { animation: fishing-game-over-card-out var(--exit-card-duration) ease-in forwards; }
+@keyframes fishing-game-over-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fishing-game-over-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes fishing-game-over-card-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes fishing-game-over-card-out {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(6px) scale(0.98); }
+}
+.fishing-game-over-card h2 {
+    margin: 0;
+    font-size: 2em;
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: normal;
+}
+.fishing-final-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    margin-top: 1.5em;
+    color: var(--text-muted);
+    font-size: 1em;
+    line-height: 1.4;
+    letter-spacing: normal;
+    font-variant-numeric: tabular-nums;
+}
+.fishing-final-score-value { color: var(--text-color); font-weight: 500; font-size: 3em; line-height: 1em;}
+.fishing-restart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 2em;
+    padding: 0.85em 1.25em;
+    border: 0;
+    border-radius: 3em;
+    background: #171a20;
+    color: #fff;
+    font: inherit;
+    line-height: 1em;
+    font-size: 0.9em;
+    font-weight: 500;
+    letter-spacing: normal;
+    cursor: pointer;
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+.fishing-restart:hover { background: #35424c; }
+.fishing-restart:disabled { cursor: default; }
+.fishing-restart:focus-visible { outline: 2px solid #23546a; outline-offset: 4px; }
+.fishing-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+@media (max-width: 700px) {
+    .fishing-heading { inset-inline: 1.5em; }
+    .fishing-scoreboard { gap: 0.5em; }
+    .fishing-scoreboard > img { width: 28px; height: 28px; }
+    .fishing-score strong { font-size: 1.5em; }
 }
 
-.coral-1, .coral-2, .coral-3, .statue {
-  pointer-events: none;
-  user-select: none;
-  transition: filter .5s ease-out, opacity .5s ease-out;
-}
+@media (max-width: 992px) { .fishing-scenery { height: 80svh; } }
+@media (max-width: 768px) { .fishing-coral-middle { display: none; } }
+@media (max-width: 600px) { .fishing-coral-right { display: none; } }
+@media (pointer: coarse) { .fishing-cast-zone { pointer-events: auto; } }
 
-@media (max-width: 1400px) {
-
-
-}
-
-/* Large devices (≤1200px) */
-@media (max-width: 1200px) {
-
-
-}
-
-/* Medium devices (≤992px) */
-@media (max-width: 992px) {
-
-  .fishtank {
-    min-height: max(80dvh, 400px);
-  }
-
-}
-
-/* Small devices (≤768px) */
-@media (max-width: 768px) {
-
-  .coral-3 {
-    opacity: 0;
-    filter: blur(10px);
-  }
-
-}
-
-/* Small devices (≤700px) */
-@media (max-width: 600px) {
-
-  .coral-2 {
-    opacity: 0;
-    filter: blur(10px);
-  }
-
-}
-
-/* Extra small devices (≤576px) */
-@media (max-width: 576px) {
-
+@media (prefers-reduced-motion: reduce) {
+    .fishing-game-over { --overlay-duration: 1ms; --card-duration: 1ms; --card-delay: 0ms; --exit-card-duration: 1ms; }
+    .fishing-game-over-card { animation-name: fishing-game-over-in; }
+    .fishing-game-over[data-closing="true"] .fishing-game-over-card { animation-name: fishing-game-over-out; }
+    .fishing-restart { transition: none; }
+    .fishing-score-gain { animation-name: fishing-score-gain-fade; }
+    .fishing-pond :is(.fish-body-wrapper, .fishing-fish-swim, .fishing-coral) { animation: none; }
+    .fishing-pond .fish-rotator,
+    .fishing-pond .fishing-fish[data-caught="true"] .fish-rotator { transition: none; }
+    .fishing-pond .fishing-fish[data-caught="true"] .fishing-fish-body { animation: none; }
+    .fishing-pond .fishing-fish[data-jellyfish="true"] > .fishing-jellyfish-sprite { animation: none; }
 }

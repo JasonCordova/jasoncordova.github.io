@@ -196,7 +196,7 @@ export default function Home() {
 
       <ExperiencePanel></ExperiencePanel>
       <ProjectPanel ProjectPanelRef={ProjectPanelRef}></ProjectPanel>
-      {/* <FishTank fishTankRef={fishTankRef}></FishTank> */}
+      <FishTank fishTankRef={fishTankRef}></FishTank>
 
     </>
 
