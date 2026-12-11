@@ -1,4 +1,8 @@
 export const WATERLINE = 0.25;
+// Give the fishing rod room above the water, keeping at least half
+// of a short screen available for the game.
+export const SURFACE_MIN_HEIGHT = 300;
+export const SURFACE_MAX_FRACTION = 0.5;
 export const HOOK_X = 0.5;
 export const JELLYFISH_SPAWN_CHANCE = 0.4;
 export const INITIAL_HEALTH = 3;
@@ -81,8 +85,18 @@ export function createGame({ random = Math.random } = {}) {
     };
 }
 
+export function getWaterline(game) {
+    return Math.max(WATERLINE, Math.min(SURFACE_MAX_FRACTION, SURFACE_MIN_HEIGHT / game.height));
+}
+
+// Preserve each spawn's relative swimming depth when the surface grows.
+export function getFishY(game, fish) {
+    const waterline = getWaterline(game);
+    return waterline + (fish.y - WATERLINE) * (1 - waterline) / (1 - WATERLINE);
+}
+
 export function getReelLimit(game) {
-    return WATERLINE + Math.max(BAIT_SIZE / 2 - BAIT_OFFSET_Y, HOOK_SIZE * HOOK_BAIT_Y) / game.height;
+    return getWaterline(game) + Math.max(BAIT_SIZE / 2 - BAIT_OFFSET_Y, HOOK_SIZE * HOOK_BAIT_Y) / game.height;
 }
 
 export function aimHook(game, y) {
@@ -131,7 +145,7 @@ export function advanceGame(game, seconds, playing, keys = new Set()) {
         const radiusX = size * 0.35 + 1;
         const radiusY = size * 0.45;
         const tipDistance = distanceToSegment(
-            fish.x * game.width / radiusX, fish.y * game.height / radiusY,
+            fish.x * game.width / radiusX, getFishY(game, fish) * game.height / radiusY,
             previous.x * game.width / radiusX, previous.y * game.height / radiusY,
             game.hook.x * game.width / radiusX, game.hook.y * game.height / radiusY,
         );
@@ -169,7 +183,7 @@ export function advanceGame(game, seconds, playing, keys = new Set()) {
     for (const fish of game.fish) {
         if (fish.jellyfish || fish.entryDelay > 0 || fish.cooldown > 0) continue;
         const distance = distanceToSegment(
-            fish.x * game.width, fish.y * game.height,
+            fish.x * game.width, getFishY(game, fish) * game.height,
             previous.x * game.width, previous.y * game.height,
             game.hook.x * game.width, game.hook.y * game.height,
         );

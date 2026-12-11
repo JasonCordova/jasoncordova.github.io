@@ -17,7 +17,8 @@ import Coral from '../../assets/coral.webp';
 import Ham from '../../assets/ham.webp';
 import HookSprite from '../../assets/hook.webp';
 import Statue from '../../assets/statue.webp';
-import { advanceGame, aimHook, BAIT_OFFSET_X, BAIT_OFFSET_Y, BAIT_SIZE, CAUGHT_FISH_OFFSET_X, CAUGHT_FISH_OFFSET_Y, createGame, FISH_COUNT, getReelLimit, HOOK_BAIT_Y, HOOK_EYE_Y, HOOK_SIZE, INITIAL_HEALTH, WATERLINE } from './game.mjs';
+import FishingRod from '../../assets/fishing-rod.webp';
+import { advanceGame, aimHook, BAIT_OFFSET_X, BAIT_OFFSET_Y, BAIT_SIZE, CAUGHT_FISH_OFFSET_X, CAUGHT_FISH_OFFSET_Y, createGame, FISH_COUNT, getFishY, getReelLimit, getWaterline, HOOK_BAIT_Y, HOOK_EYE_Y, HOOK_SIZE, INITIAL_HEALTH, SURFACE_MIN_HEIGHT } from './game.mjs';
 import '../fish/index.css';
 import './index.css';
 
@@ -62,7 +63,7 @@ export default function FishTank({ fishTankRef }) {
         if (!game) return;
         const { hook } = game;
         const tipY = hook.y * game.height;
-        const lineTop = WATERLINE * game.height;
+        const lineTop = getWaterline(game) * game.height;
         const hookEyeY = tipY - HOOK_SIZE * (HOOK_BAIT_Y - HOOK_EYE_Y);
         const lineTransform = `translate3d(-1px, ${lineTop.toFixed(2)}px, 0) scaleY(${(hookEyeY - lineTop).toFixed(2)})`;
         if (drawnLineRef.current !== lineTransform) {
@@ -115,7 +116,7 @@ export default function FishTank({ fishTankRef }) {
                 drawn.caught = caught;
             }
             if (!visible) return;
-            const y = caught ? tipY + size * 0.4 + CAUGHT_FISH_OFFSET_Y : fish.y * game.height;
+            const y = caught ? tipY + size * 0.4 + CAUGHT_FISH_OFFSET_Y : getFishY(game, fish) * game.height;
             const position = `translate3d(${(x - size / 2).toFixed(2)}px, ${(y - size / 2).toFixed(2)}px, 0)`;
             if (drawn.position !== position) {
                 element.style.transform = position;
@@ -147,6 +148,8 @@ export default function FishTank({ fishTankRef }) {
         if (!oldGame) return;
         restartRequestedRef.current = false;
         gameRef.current = { ...createGame(), width: oldGame.width, height: oldGame.height, fishSize: oldGame.fishSize };
+        aimHook(gameRef.current, gameRef.current.target.y);
+        gameRef.current.hook.y = gameRef.current.target.y;
         drawnRef.current = [];
         setHud(initialHud());
         setScoreGain(null);
@@ -175,6 +178,7 @@ export default function FishTank({ fishTankRef }) {
             aimHook(game, game.target.y);
             game.hook.y = Math.max(getReelLimit(game), game.hook.y);
             pond.style.setProperty('--fish-size', `${game.fishSize}px`);
+            pond.parentElement.style.setProperty('--fishing-surface-height', `${getWaterline(game) * game.height}px`);
             paint();
         });
         resize.observe(pond);
@@ -275,7 +279,8 @@ export default function FishTank({ fishTankRef }) {
         : `${hud.caught ? 'Fish caught. ' : !hud.baitReady ? 'Bait lost. Reel to the surface to reload. ' : ''}Score: ${hud.score}. Bait remaining: ${hud.health}.`;
 
     return (
-        <section ref={fishTankRef} className="fishing-section" aria-label="Fishing game">
+        <section ref={fishTankRef} className="fishing-section" aria-label="Fishing game"
+            style={{ '--fishing-surface-height': `${SURFACE_MIN_HEIGHT}px` }}>
             <div className="fishing-heading" inert={gameOverOpen}>
                 <div className="fishing-scoreboard fishing-health" aria-label={`Health: ${hud.health} of ${INITIAL_HEALTH}`}>
                     <Image src={Ham} width={44} height={44} alt="" />
@@ -312,6 +317,13 @@ export default function FishTank({ fishTankRef }) {
                 onKeyDown={handleKey} onKeyUp={event => keysRef.current.delete(event.key)} onBlur={() => keysRef.current.clear()}
             >
                 <div className="fishing-water" aria-hidden="true" />
+                <div className="fishing-surface" aria-hidden="true">
+                    <div className="fishing-surface-line" />
+                    <Image className="fishing-rod" src={FishingRod} alt="" width={224} height={224} draggable={false} />
+                    <div className="fishing-hole">
+                        <div className="fishing-hole-water" />
+                    </div>
+                </div>
                 <div ref={lineRef} className="fishing-line" aria-hidden="true" />
                 <div ref={hookRef} className="fishing-hook" style={{ '--hook-size': `${HOOK_SIZE}px` }} aria-hidden="true">
                     <Image src={HookSprite} alt="" width={HOOK_SIZE} height={HOOK_SIZE} draggable={false} />

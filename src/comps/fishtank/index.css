@@ -1,4 +1,18 @@
 .fishing-section {
+    --water-surface-color: #8ed5f7;
+    --fishing-hole-width: 140px;
+    --fishing-hole-height: 28px;
+    --fishing-hole-lift: 32px;
+    /* Emoji size and line attachment can be tuned independently. */
+    --fishing-rod-size: clamp(128px, min(calc((var(--fishing-surface-height) - var(--fishing-hole-lift) - 94px) / 0.94), calc((50vw - 24px) / 0.78)), 224px);
+    --fishing-rod-tip-x: 0.88;
+    --fishing-rod-tip-y: 0.133;
+    --fishing-rod-angle: 35deg;
+    --fishing-rod-artwork-angle: 48deg;
+    --fishing-rod-lift: 8px;
+
+    --fishing-hole-color-1: #cfdfe8;
+    --fishing-hole-color-2: #95b3c8;
     position: relative;
     width: 100%;
     height: 100svh;
@@ -11,7 +25,7 @@
 
 .fishing-heading {
     position: absolute;
-    top: calc(25% + 1.25em);
+    top: calc(var(--fishing-surface-height) + 1.25em);
     inset-inline: var(--body-padding);
     display: flex;
     align-items: center;
@@ -82,11 +96,11 @@
 .fishing-pond:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .fishing-pond { cursor: default; }
 .fishing-pond img { pointer-events: none; }
-.fishing-pond::before { content: ''; position: absolute; inset: 0 0 75%; background: #fff; z-index: -2; }
+.fishing-pond::before { content: ''; position: absolute; inset: 0 0 auto; height: var(--fishing-surface-height); background: #fff; z-index: -2; }
 .fishing-water {
     position: absolute;
-    inset: 25% 0 0;
-    background: linear-gradient(180deg, #8ed5f7 0%, #40baff 45%, #13a7ff 100%);
+    inset: var(--fishing-surface-height) 0 0;
+    background: linear-gradient(180deg, var(--water-surface-color) 0%, #40baff 45%, #13a7ff 100%);
     z-index: -2;
 }
 .fishing-water::before {
@@ -95,11 +109,71 @@
     bottom: 100%;
     left: 0;
     right: 0;
-    height: 12px;
-    background: #d0e5f1;
-    border-top: 2px solid hsl(0, 0%, 60%);
-    border-bottom: 2px solid hsl(0, 0%, 50%);
+    height: 16px;
+    background: linear-gradient(180deg, var(--fishing-hole-color-1), var(--fishing-hole-color-2));
+    /* border-top: 2px solid hsl(0, 0%, 60%); */
+    /* border-bottom: 2px solid hsl(0, 0%, 50%); */
     box-shadow: 0px 4px 12px -4px rgba(0, 0, 0, 0.3);
+}
+
+.fishing-surface {
+    position: absolute;
+    bottom: calc(100% - var(--fishing-surface-height) + var(--fishing-hole-lift));
+    left: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+.fishing-surface-line {
+    position: absolute;
+    bottom: 2px;
+    left: -1px;
+    width: 2px;
+    height: calc(var(--fishing-rod-size) * (1 - var(--fishing-rod-tip-y)) + 6px + var(--fishing-rod-lift));
+    background: #202b30;
+    z-index: 1;
+}
+.fishing-rod {
+    position: absolute;
+    bottom: calc(8px + var(--fishing-rod-lift));
+    left: calc(var(--fishing-rod-size) * -1 * var(--fishing-rod-tip-x));
+    width: var(--fishing-rod-size);
+    height: var(--fishing-rod-size);
+    object-fit: contain;
+    /* Mirror and rotate around the line attachment so the tip stays aligned. */
+    transform-origin: calc(var(--fishing-rod-tip-x) * 100%) calc(var(--fishing-rod-tip-y) * 100%);
+    transform: rotate(calc(var(--fishing-rod-angle) - var(--fishing-rod-artwork-angle))) scaleX(-1);
+    z-index: 2;
+}
+.fishing-hole {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--fishing-hole-width);
+    height: var(--fishing-hole-height);
+    box-sizing: border-box;
+    /* border: 2px solid hsl(0, 0%, 50%); */
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--fishing-hole-color-1), var(--fishing-hole-color-2));
+    box-shadow: 0 3px 5px #243f4d12;
+    transform: translateX(-50%);
+    overflow: hidden;
+}
+.fishing-hole-water {
+    position: absolute;
+    /* border-top: 2px solid hsl(0, 0%, 50%);
+    border-left: 2px solid hsl(0, 0%, 50%);
+    border-right: 2px solid hsl(0, 0%, 50%); */
+    border-radius: 100%;
+    background: var(--water-surface-color);
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 95%;
+    height: 60%;
+    bottom: 0%;
+    margin: 0 auto;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .fishing-line {
@@ -219,7 +293,7 @@
     --card-delay: 40ms;
     --exit-card-duration: 180ms;
     position: absolute;
-    inset: 25% 0 0;
+    inset: var(--fishing-surface-height) 0 0;
     z-index: 10;
     display: grid;
     place-items: center;
