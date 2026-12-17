@@ -1,4 +1,15 @@
 {
+  "openchart": {
+    "name": "OpenChart",
+    "subtitle": "NYC Hospital Pricing Search (RAG)",
+    "description": "RAG pipeline to search for medical procedures and compare published prices across Manhattan hospitals.",
+    "github": "",
+    "url": "https://openchart.online",
+    "video": "/openchart.mp4",
+    "video_poster": "/openchart-poster.webp",
+    "tech": ["Java", "Spring Boot", "Spring AI", "Amazon Bedrock", "Amazon EC2", "pgvector", "RDS for PostgreSQL", "Ollama", "EmbeddingGemma", "Amazon Nova Lite"]
+  },
+
   "waylink": {
     "name": "Waylink",
     "subtitle": "Realtime URL Analytics",
