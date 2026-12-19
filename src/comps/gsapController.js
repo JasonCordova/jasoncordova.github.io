@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const createReveals = (elements, animateVisible = false) => {
+const createReveals = (elements, animateVisible = false, fadeOnly = false) => {
   // Animate cards as a whole rather than moving their nested labels twice.
   const targets = elements.filter(element =>
     element.getClientRects().length > 0 && !element.parentElement.closest(".fade-in")
@@ -20,11 +20,13 @@ const createReveals = (elements, animateVisible = false) => {
   if (targets.length === 0) return context;
 
   const inPageOrder = batch => targets.filter(element => batch.includes(element));
+  const hiddenPosition = fadeOnly ? {} : { y: 36 };
+  const visiblePosition = fadeOnly ? {} : { y: 0 };
 
   context.add(() => {
-    gsap.set(targets, { autoAlpha: 0, y: 36 });
+    gsap.set(targets, { autoAlpha: 0, ...hiddenPosition });
     if (!animateVisible) {
-      gsap.set(visible, { autoAlpha: (_, element) => opacity.get(element), y: 0 });
+      gsap.set(visible, { autoAlpha: (_, element) => opacity.get(element), ...visiblePosition });
     }
 
     ScrollTrigger.batch(targets, {
@@ -35,7 +37,7 @@ const createReveals = (elements, animateVisible = false) => {
       batchMax: animateVisible ? 10 : 6,
       onEnter: batch => gsap.to(inPageOrder(batch), {
         autoAlpha: (_, element) => opacity.get(element),
-        y: 0,
+        ...visiblePosition,
         duration: 0.7,
         stagger: 0.12,
         ease: "power3.out",
@@ -43,7 +45,7 @@ const createReveals = (elements, animateVisible = false) => {
       }),
       onLeaveBack: batch => gsap.to(inPageOrder(batch), {
         autoAlpha: 0,
-        y: 36,
+        ...hiddenPosition,
         duration: 0.35,
         stagger: { each: 0.06, from: "end" },
         ease: "power2.in",
@@ -86,7 +88,7 @@ const GsapController = () => {
       const updateGroup = group => {
         const animateVisible = group.dataset.revealGroup === "on-load" || groupContexts.has(group);
         groupContexts.get(group)?.revert();
-        groupContexts.set(group, createReveals(gsap.utils.toArray(".fade-in", group), animateVisible));
+        groupContexts.set(group, createReveals(gsap.utils.toArray(".fade-in", group), animateVisible, group.dataset.revealMotion === "fade"));
       };
 
       groups.forEach(updateGroup);
