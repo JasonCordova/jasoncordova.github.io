@@ -55,7 +55,7 @@ export default function ExperiencePanel() {
                 </div>
             </div>
 
-            <div className="exp-holder" data-reveal-group data-reveal-key={tab}>
+            <div className="exp-holder" data-reveal-group data-reveal-key={tab} data-reveal-motion="fade">
                 {tab === "work" && (
                     <>
                         <ExperienceCard
